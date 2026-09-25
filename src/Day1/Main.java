@@ -1,5 +1,7 @@
 package Day1;
 
+import java.math.BigDecimal;
+
 /**
  * Coded By: Era Boy
  * Version: v0.1.0

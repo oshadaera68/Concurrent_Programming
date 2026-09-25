@@ -24,7 +24,7 @@ public class BankAccount {
         this.accountNumber = accountNumber;
     }
 
-    public BigDecimal getBalance() {
+    public synchronized BigDecimal getBalance() {
         return balance;
     }
 
@@ -32,9 +32,16 @@ public class BankAccount {
         this.balance = balance;
     }
 
-    public void withdraw(int amount) {
-        if (amount > 0 && balance.compareTo(new BigDecimal(amount)) >= 0) {
-            balance = balance.subtract(new BigDecimal(amount));
+    public void withdraw(BigDecimal amount) {
+        System.out.println(Thread.currentThread().getName() + " withdraw is:" + amount);
+        if (balance.compareTo(amount) > 0) {
+            System.out.println(Thread.currentThread().getName() + " Balance is:" + balance);
+            this.balance = this.balance.subtract(amount);
+            System.out.println(Thread.currentThread().getName() + " Amount Withdrawn is:" + amount);
+        } else {
+            System.out.println("Insufficient Amount");
         }
+
+
     }
 }
