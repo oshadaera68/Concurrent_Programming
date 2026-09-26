@@ -1,4 +1,4 @@
-package Tutes.Day1;
+package Tutorials.Day1;
 
 /**
  * Coded By: Era Boy
