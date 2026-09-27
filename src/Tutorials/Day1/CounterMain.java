@@ -7,11 +7,11 @@ package Tutorials.Day1;
 
 public class CounterMain {
     public static void main(String[] args) {
-        Counter counter = new Counter(15);
-        DataProcessor dataProcessor = new DataProcessor(counter);
-        ReportGenerator reportGenerator = new ReportGenerator(counter);
+        Counter counter = new Counter();
 
-        dataProcessor.start();
-        reportGenerator.start();
+        Thread thread1 = new Thread(new DataProcessor(counter));
+        Thread thread2 = new Thread(new ReportGenerator(counter));
+        thread1.start();
+        thread2.start();
     }
 }

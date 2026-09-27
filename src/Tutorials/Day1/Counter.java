@@ -6,17 +6,20 @@ package Tutorials.Day1;
  **/
 
 public class Counter {
-    private int count;
+    private int count = 0;
 
-    public Counter(int initialCount) {
-        this.count = initialCount;
+
+    public synchronized int getCount() {
+        return count;
     }
 
-    public synchronized void increment() throws InterruptedException {
-        for (int i = 0; i < 5; i++) {
-            Thread.sleep(100);
-            count++;
-            System.out.println(Thread.currentThread().getName() + " incremented counter to: " + count);
-        }
+    public void setCount(int count) {
+        this.count = count;
+    }
+
+    public synchronized void increment() {
+        System.out.println(Thread.currentThread().getName() + " Before " + count);
+        count++;
+        System.out.println(Thread.currentThread().getName() + " After " + count);
     }
 }
