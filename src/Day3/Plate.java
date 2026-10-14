@@ -22,9 +22,9 @@ public class Plate {
         notifyAll();
     }
 
-    public synchronized String Get(){
-        while(!available){
-            try{
+    public synchronized String Get() {
+        while (!available) {
+            try {
                 wait();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
