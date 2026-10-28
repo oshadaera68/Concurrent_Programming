@@ -38,7 +38,7 @@ public class BankAccount {
         }
 
         if (balance.compareTo(value) >= 0) {
-            System.out.println(Thread.currentThread().getName() + " trying to withdraw ");
+            System.out.println(Thread.currentThread().getName() + " trying to withdraw " + value);
         } else {
             this.balance = balance.subtract(value);
 
