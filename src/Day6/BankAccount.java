@@ -1,6 +1,7 @@
 package Day6;
 
 import java.math.BigDecimal;
+import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
@@ -10,9 +11,11 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
  **/
 
 public class BankAccount {
-    private final String accNo;
+    private String accNo;
     private BigDecimal balance;
-    private final ReadWriteLock rwLock = new ReentrantReadWriteLock(true);
+    private ReadWriteLock rwLock = new ReentrantReadWriteLock(true);
+    private Lock readerLock = rwLock.readLock();
+    private Lock writerLock = rwLock.writeLock();
 
     public BankAccount(String accNo, BigDecimal balance) {
         this.accNo = accNo;
@@ -20,16 +23,26 @@ public class BankAccount {
     }
 
     public BigDecimal getBalance() {
-        rwLock.readLock().lock();
-        return balance;
+        try{
+            System.out.println(Thread.currentThread().getName() + "Starting Reading");
+            readerLock.lock();
+            System.out.println(Thread.currentThread().getName() + "Ending Reading");
+            return balance;
+        } finally {
+            readerLock.unlock();
+        }
     }
 
     public void deposit(BigDecimal amount) {
-        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
-            System.out.println("Negative Value . ");
+        try {
+            if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+                System.out.println("Negative Value . ");
+            }
+            this.balance = balance.add(amount);
+            System.out.println(Thread.currentThread().getName() + " Deposited");
+        } finally {
+            writerLock.unlock();
         }
-        this.balance = balance.add(amount);
-        System.out.println(Thread.currentThread().getName() + " Deposited");
     }
 
     public void withdraw(BigDecimal value) {
