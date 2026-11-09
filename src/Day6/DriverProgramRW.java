@@ -39,6 +39,15 @@ public class DriverProgramRW {
         for (Thread r : readers) {
             r.start();
         }
+
+        for (Thread d : depositers) {
+            d.start();
+        }
+
+        for (Thread w : withdrawers) {
+            w.start();
+        }
+
         for (Thread r : readers) {
             try {
                 r.join();
@@ -48,19 +57,11 @@ public class DriverProgramRW {
         }
 
         for (Thread d : depositers) {
-            d.start();
-        }
-
-        for (Thread d : depositers) {
             try {
                 d.join();
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-        }
-
-        for (Thread w : withdrawers) {
-            w.start();
         }
 
         for (Thread w : withdrawers) {
