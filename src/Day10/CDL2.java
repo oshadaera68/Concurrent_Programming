@@ -7,7 +7,7 @@ import java.util.concurrent.CountDownLatch;
  * Version: v0.1.0
  **/
 
-public class CD2 {
+public class CDL2 {
     public static void main(String[] args) {
         CountDownLatch latch = new CountDownLatch(2);
         Thread t1 = new Thread(() -> {
